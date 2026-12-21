@@ -3,6 +3,8 @@
 @author randomuser5532 
 */
 
+import java.lang.Math;  
+
 public class Main {
 
 
@@ -17,8 +19,36 @@ public class Main {
 					String temp = arr[i];
 					arr[i] = arr[i+1];
 					arr[i+1] = temp;
+
 					x++;
 				}
+				// determine if both words start with the same letter  
+				if (arr[i].charAt(0) == arr[i+1].charAt(0)) {
+					// because both letters are the same, determine which word is shorter 
+					int minLength = Math.min(arr[i].length(), arr[i+1].length()); 
+
+					// iterate through each letter of the word 
+					// making sure not to exceed the shortest word 
+					// to prevent an array out of bounds error 
+					for (int z = 0; z < minLength; z++) {
+						char first = arr[i].charAt(z); 
+						char second = arr[i + 1].charAt(z); 
+
+						if (first > second) {
+							String temp = arr[i];
+							arr[i] = arr[i+1]; 
+							arr[i+1] = temp; 
+
+							x++; 
+							break; 
+						} else if (first < second) {
+							break; 
+						}
+
+					}
+					
+				}
+
 			}
 			if (x == 0) {
 				break; 
